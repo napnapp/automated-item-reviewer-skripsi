@@ -1,0 +1,7 @@
+LAMPIRAN LINK GITHUB PROGRAM SKRIPSI
+
+Repository GitHub program skripsi dapat diakses melalui tautan berikut:
+
+[TULISKAN LINK GITHUB DI SINI]
+
+Repository tersebut berisi source code program, file data pendukung, manual program, cara instalasi, cara menjalankan program, dan panduan penggunaan aplikasi Automated Item Reviewer.

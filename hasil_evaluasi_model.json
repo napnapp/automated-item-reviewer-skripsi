@@ -1,0 +1,48 @@
+﻿{
+    "summary":  {
+                    "total_data_uji":  2,
+                    "pendekatan":  "sbert_mt5",
+                    "avg_rouge1_recall":  0.4761,
+                    "avg_rouge1_precision":  0.3334,
+                    "avg_rouge1_f":  0.3917,
+                    "classification_accuracy":  0.5,
+                    "classification_macro_precision":  0.1667,
+                    "classification_macro_recall":  0.3333,
+                    "classification_macro_f1":  0.2222,
+                    "total_with_status_label":  2
+                },
+    "items":  [
+                  {
+                      "nomor":  1,
+                      "mapel":  "PKN",
+                      "kelas":  4,
+                      "soal":  "Apa arti gotong royong?",
+                      "jawaban":  "Kerja sendiri",
+                      "status_prediksi":  "Tidak Relevan",
+                      "status_acuan":  "Direvisi",
+                      "rekomendasi_prediksi":  "Contoh soal revisi: apa itu gotong royong?\nKunci jawaban revisi: bentuk kerja sama kelompok masyarakat untuk mencapai suatu hasil positif dari tujuan yang ingin dicapai secara mufakat dan musyawarah bersam...",
+                      "rekomendasi_acuan":  "Contoh soal revisi: Apa yang dimaksud dengan gotong royong? Kunci jawaban revisi: Gotong royong adalah bekerja bersama-sama untuk mencapai tujuan bersama.",
+                      "rouge1_recall":  0.6364,
+                      "rouge1_precision":  0.4667,
+                      "rouge1_f":  0.5385,
+                      "skor_akhir":  0.44955964545905597,
+                      "pendekatan":  "sbert_mt5"
+                  },
+                  {
+                      "nomor":  2,
+                      "mapel":  "IPS",
+                      "kelas":  5,
+                      "soal":  "Apa manfaat kegiatan ekonomi bagi masyarakat?",
+                      "jawaban":  "Tidur siang",
+                      "status_prediksi":  "Tidak Relevan",
+                      "status_acuan":  "Tidak Relevan",
+                      "rekomendasi_prediksi":  "Contoh soal revisi: Indonesia memiliki wilayah 46 derajat, maka yang mengakibatkan Indonesia terbagi menjadi beberapa daerah waktu. Berapa daerah waktu yang ada di Indonesia?\nKunci jawaban revisi: tiga daerah waktu",
+                      "rekomendasi_acuan":  "Contoh soal revisi: Apa manfaat kegiatan ekonomi bagi masyarakat? Kunci jawaban revisi: Kegiatan ekonomi membantu memenuhi kebutuhan hidup masyarakat.",
+                      "rouge1_recall":  0.3158,
+                      "rouge1_precision":  0.2,
+                      "rouge1_f":  0.2449,
+                      "skor_akhir":  0.3877453823387623,
+                      "pendekatan":  "sbert_mt5"
+                  }
+              ]
+}

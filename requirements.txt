@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pandas
+openpyxl
+numpy
+scikit-learn
+sentence-transformers
+transformers
+evaluate
+rouge-score
+torch
+streamlit
+sentencepiece
+python-multipart
+pypdf
+pdfplumber
+reportlab

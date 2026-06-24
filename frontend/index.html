@@ -1,0 +1,1240 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Item Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffdf5;--bg2:#fff8e6;--w:#fff;
+  --blue:#2563c4;--bd:#1a3f8a;--bl:#dce8ff;
+  --yellow:#f5a800;--yl:#fff3cc;--yd:#92400e;
+  --purple:#7c3aed;--pl:#ede9fe;
+  --teal:#0d9488;--tl:#ccfbf1;
+  --green:#16a34a;--gl:#dcfce7;
+  --red:#dc2626;--rl:#fee2e2;
+  --orange:#ea580c;--ol:#ffedd5;
+  --text:#1c1917;--t2:#44403c;--t3:#a8a29e;
+  --brd:#fcd34d;--r:16px;--rlg:22px;
+  --sh:0 4px 20px rgba(245,168,0,.12);
+  --shlg:0 8px 36px rgba(245,168,0,.20);
+}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(circle at 8% 10%,rgba(245,168,0,.07) 0%,transparent 40%),
+             radial-gradient(circle at 90% 85%,rgba(37,99,196,.07) 0%,transparent 40%);
+  pointer-events:none;z-index:0;}
+header{position:sticky;top:0;z-index:100;background:rgba(255,253,245,.95);
+  backdrop-filter:blur(16px);border-bottom:3px solid var(--yellow);
+  box-shadow:0 2px 16px rgba(245,168,0,.15);}
+.nav{max-width:1060px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;padding:0 1.5rem;height:68px;}
+.logo{display:flex;align-items:center;gap:.75rem;text-decoration:none;}
+.logo::before{
+  content:'';
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:url('/frontend/logo-program.png') center/contain no-repeat;
+  box-shadow:0 4px 10px rgba(245,168,0,.12);animation:flt 3s ease-in-out infinite;
+}
+.logo-img{display:none;}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ltx{font-family:"Fredoka One",sans-serif;font-size:1.2rem;color:var(--bd);line-height:1.1;}
+.ltx span{color:var(--yellow);}
+.lsb{font-size:.63rem;color:var(--t3);font-weight:700;}
+.pills{display:flex;gap:.4rem;flex-wrap:wrap;}
+.pill{background:var(--yl);color:var(--yd);font-size:.67rem;font-weight:800;padding:3px 10px;border-radius:20px;border:1.5px solid var(--yellow);}
+.pill.b{background:var(--bl);color:var(--bd);border-color:var(--blue);}
+.pill.t{background:var(--tl);color:var(--teal);border-color:var(--teal);}
+.lbar{height:4px;background:linear-gradient(90deg,var(--yellow),var(--blue),var(--yellow));
+  background-size:200%;animation:lb 1.5s linear infinite;display:none;}
+.lbar.on{display:block;}
+@keyframes lb{0%{background-position:0%}100%{background-position:200%}}
+.hero{position:relative;z-index:1;max-width:1060px;margin:0 auto;
+  padding:2rem 1.5rem 1.5rem;display:flex;align-items:center;gap:2rem;}
+.hl{flex:1;}
+.hbg{display:inline-flex;align-items:center;gap:.4rem;background:var(--yl);
+  border:1.5px solid var(--yellow);color:var(--yd);font-size:.7rem;font-weight:800;
+  padding:4px 13px;border-radius:20px;margin-bottom:.8rem;}
+h1{font-family:"Fredoka One",sans-serif;font-size:clamp(1.55rem,3vw,2.2rem);line-height:1.2;margin-bottom:.6rem;}
+h1 .hi{color:var(--blue);}h1 .ho{color:var(--yellow);}
+.hd{color:var(--t2);font-size:.88rem;line-height:1.7;max-width:460px;margin-bottom:1.1rem;}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;}
+.chip{background:var(--w);border:1.5px solid var(--brd);border-radius:10px;
+  padding:.3rem .75rem;font-size:.7rem;font-weight:700;color:var(--t2);
+  display:flex;align-items:center;gap:.3rem;box-shadow:var(--sh);}
+.chip .dot{width:7px;height:7px;border-radius:50%;}
+.hero-r{flex-shrink:0;width:160px;height:160px;
+  background:linear-gradient(135deg,var(--yl),var(--bl));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 8px 32px rgba(245,168,0,.25);animation:flt 4s ease-in-out infinite;
+  position:relative;
+}
+.hero-r::before{
+  content:'';
+  width:118px;height:118px;border-radius:30px;
+  display:flex;align-items:center;justify-content:center;
+  background:url('/frontend/logo-program.png') center/contain no-repeat;
+  filter:drop-shadow(0 10px 18px rgba(37,99,196,.12));
+}
+.hero-r::after{
+  content:'';
+  position:absolute;
+  inset:18px;
+  border-radius:50%;
+  border:2px dashed rgba(37,99,196,.12);
+}
+.hero-r img{display:none;}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 1.5rem 4rem;}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.tbtn{padding:.5rem 1rem;border-radius:12px;border:2px solid var(--brd);
+  background:var(--w);color:var(--t2);font-family:'Nunito',sans-serif;
+  font-size:.8rem;font-weight:800;cursor:pointer;transition:all .18s;}
+.tbtn:hover{border-color:var(--yellow);color:var(--yd);}
+.tbtn.on{background:linear-gradient(135deg,var(--blue),var(--bd));
+  color:white;border-color:transparent;box-shadow:0 4px 14px rgba(37,99,196,.28);}
+.tbtn.on.tc{background:linear-gradient(135deg,var(--orange),var(--yellow));color:white;}
+.tp{display:none;}.tp.on{display:block;}
+.card{background:var(--w);border:2px solid var(--brd);border-radius:var(--rlg);
+  overflow:hidden;margin-bottom:1.3rem;box-shadow:var(--sh);transition:box-shadow .2s;}
+.card:hover{box-shadow:var(--shlg);}
+.ch{padding:.9rem 1.3rem;border-bottom:2px solid var(--bg2);display:flex;align-items:center;justify-content:space-between;}
+.ct{font-family:"Fredoka One",sans-serif;font-size:.95rem;color:var(--text);display:flex;align-items:center;gap:.45rem;}
+.cb{padding:1.3rem;}
+.ba{border-top:4px solid var(--blue);}.ga{border-top:4px solid var(--green);}
+.ya{border-top:4px solid var(--yellow);}.oa{border-top:4px solid var(--orange);}
+.pa{border-top:4px solid var(--purple);}.ta{border-top:4px solid var(--teal);}
+.tag{display:inline-flex;align-items:center;gap:.25rem;font-size:.62rem;font-weight:800;padding:2px 9px;border-radius:20px;}
+.tb2{background:var(--bl);color:var(--bd);}.tp2{background:var(--pl);color:var(--purple);}
+.tg2{background:var(--gl);color:#15803d;}.ty2{background:var(--yl);color:var(--yd);}
+.tt{background:var(--tl);color:var(--teal);}.tr2{background:var(--rl);color:#b91c1c;}
+.to{background:var(--ol);color:var(--orange);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:.9rem;}
+.fg{margin-bottom:.9rem;}
+.fl{display:flex;align-items:center;justify-content:space-between;margin-bottom:.4rem;font-size:.78rem;font-weight:700;color:var(--t2);}
+.fl-r{display:flex;align-items:center;gap:.5rem;}
+.cc{font-size:.68rem;font-weight:700;color:var(--t3);background:var(--bg2);padding:2px 8px;border-radius:8px;transition:color .2s;}
+.cc.warn{color:var(--orange);}.cc.danger{color:var(--red);}
+.fc{width:100%;background:var(--bg);border:2px solid var(--brd);border-radius:11px;
+  color:var(--text);font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:600;
+  padding:.57rem .9rem;transition:border-color .2s,box-shadow .2s;resize:vertical;}
+.fc:focus{outline:none;border-color:var(--yellow);background:var(--w);box-shadow:0 0 0 4px rgba(245,168,0,.15);}
+select.fc{cursor:pointer;}textarea.fc{min-height:88px;line-height:1.6;}
+.psel{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.9rem;}
+.pcard{border:2px solid var(--brd);border-radius:13px;padding:.85rem 1rem;
+  cursor:pointer;transition:all .18s;background:var(--w);position:relative;}
+.pcard:hover{border-color:var(--blue);}
+.pcard.sel{border-color:var(--blue);background:var(--bl);box-shadow:0 0 0 3px rgba(37,99,196,.12);}
+.pcard.sel.p2{border-color:var(--purple);background:var(--pl);box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+.ptitle{font-family:"Fredoka One",sans-serif;font-size:.88rem;margin-bottom:.25rem;}
+.pdesc{font-size:.73rem;color:var(--t2);line-height:1.5;}
+.pchk{position:absolute;top:.55rem;right:.65rem;font-size:.85rem;display:none;}
+.pcard.sel .pchk{display:block;}
+.thrw{background:linear-gradient(135deg,var(--yl),var(--bl));border:2px solid var(--brd);
+  border-radius:11px;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:.9rem;}
+.thrv{font-family:"Fredoka One",sans-serif;font-size:1.35rem;color:var(--bd);}
+.btn{width:100%;padding:.82rem;background:linear-gradient(135deg,var(--blue),var(--bd));
+  color:white;border:none;border-radius:13px;font-family:"Fredoka One",sans-serif;font-size:1rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;
+  box-shadow:0 4px 18px rgba(37,99,196,.28);transition:all .2s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,196,.38);}
+.btn:active{transform:translateY(0);}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn.p2{background:linear-gradient(135deg,var(--purple),#9333ea);}
+.btn.tl{background:linear-gradient(135deg,var(--teal),var(--blue));}
+.btn.oc{background:linear-gradient(135deg,var(--orange),var(--yellow));color:white;}
+.sp{width:15px;height:15px;border:2.5px solid rgba(255,255,255,.3);
+  border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bsm{padding:.28rem .72rem;border-radius:7px;background:var(--bg);border:1.5px solid var(--brd);
+  color:var(--t2);font-size:.7rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
+.bsm:hover{border-color:var(--yellow);color:var(--yd);}
+.ssec{background:linear-gradient(135deg,var(--yl),var(--bl));border:2px solid var(--brd);
+  border-radius:var(--r);padding:1.25rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:1.1rem;}
+.sr{position:relative;flex-shrink:0;width:90px;height:90px;}
+.sr svg{transform:rotate(-90deg);}
+.srv{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:"Fredoka One",sans-serif;font-size:1.2rem;color:var(--text);}
+.si h3{font-family:"Fredoka One",sans-serif;font-size:.9rem;margin-bottom:.25rem;}
+.si p{font-size:.77rem;color:var(--t2);line-height:1.5;}
+.sbg{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem 1rem;
+  border-radius:22px;font-family:"Fredoka One",sans-serif;font-size:.85rem;}
+.sbg.D{background:var(--gl);color:#15803d;border:2px solid #86efac;}
+.sbg.R{background:var(--yl);color:var(--yd);border:2px solid var(--yellow);}
+.sbg.X{background:var(--rl);color:#b91c1c;border:2px solid #fca5a5;}
+.sl{display:flex;align-items:center;gap:.45rem;font-size:.68rem;font-weight:800;
+  color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem;}
+.sl::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--brd),transparent);}
+.cl{display:flex;flex-direction:column;gap:.5rem;}
+.ci{background:var(--bg);border:2px solid var(--brd);border-left:4px solid var(--blue);border-radius:11px;padding:.72rem .9rem;}
+.cih{display:flex;justify-content:space-between;align-items:center;margin-bottom:.28rem;}
+.cin{font-size:.66rem;font-weight:800;color:var(--bd);background:var(--bl);padding:2px 6px;border-radius:7px;}
+.cis{font-size:.68rem;font-weight:700;color:var(--blue);}
+.cit{font-size:.78rem;color:var(--t2);line-height:1.62;}
+.rb{background:linear-gradient(135deg,var(--bg),var(--bl));border:2px solid var(--brd);
+  border-radius:11px;padding:.9rem 1.1rem;font-size:.84rem;line-height:1.75;color:var(--text);white-space:pre-wrap;}
+.rc{background:linear-gradient(135deg,var(--pl),#fce7f3);border:2px solid #d8b4fe;
+  border-radius:var(--r);padding:1.1rem 1.25rem;font-size:.85rem;line-height:1.75;color:var(--text);white-space:pre-wrap;}
+.smets{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.7rem;}
+.sm{background:var(--w);border:2px solid var(--brd);border-radius:10px;padding:.52rem .8rem;display:flex;align-items:center;gap:.55rem;}
+.smi{font-size:1.25rem;}.sml{font-size:.67rem;font-weight:700;color:var(--t3);}
+.smv{font-family:"Fredoka One",sans-serif;font-size:.92rem;color:var(--text);}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+.ccol{border:2px solid var(--brd);border-radius:var(--r);overflow:hidden;background:var(--w);}
+.cch{padding:.65rem 1rem;font-family:"Fredoka One",sans-serif;font-size:.88rem;display:flex;align-items:center;gap:.4rem;}
+.cch.p1{background:var(--bl);color:var(--bd);}.cch.p2{background:var(--pl);color:var(--purple);}
+.ccb{padding:.9rem;}
+.cmet{display:flex;justify-content:space-between;align-items:center;padding:.38rem 0;border-bottom:1px solid var(--bg2);font-size:.8rem;}
+.cmet:last-child{border-bottom:none;}
+.cml{color:var(--t2);font-weight:700;}.cmv{font-family:"Fredoka One",sans-serif;font-size:.92rem;}
+.cvrdt{background:linear-gradient(135deg,var(--ol),var(--yl));border:2px solid var(--yellow);
+  border-radius:12px;padding:.9rem;font-size:.83rem;line-height:1.6;color:var(--text);margin-top:1rem;}
+.uzn{border:2.5px dashed var(--brd);border-radius:13px;padding:1.3rem;text-align:center;
+  cursor:pointer;transition:all .2s;background:var(--bg);position:relative;overflow:hidden;}
+.uzn:hover,.uzn.dv{border-color:var(--yellow);background:var(--yl);}
+.uzn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.ui{font-size:1.7rem;margin-bottom:.3rem;}.ut{font-size:.8rem;font-weight:700;color:var(--t2);}
+.uh{font-size:.68rem;color:var(--t3);margin-top:.22rem;}
+.flist{display:flex;flex-direction:column;gap:.32rem;margin-top:.65rem;}
+.fch{background:var(--w);border:1.5px solid var(--brd);border-radius:9px;padding:.32rem .8rem;font-size:.75rem;font-weight:700;color:var(--t2);display:flex;align-items:center;justify-content:space-between;}
+.frm{cursor:pointer;color:var(--red);font-size:.9rem;}
+.usum{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:.9rem;}
+.sch{background:var(--w);border:2px solid var(--brd);border-radius:10px;padding:.52rem;text-align:center;}
+.sn{font-family:"Fredoka One",sans-serif;font-size:1.4rem;}.sk{font-size:.67rem;font-weight:700;color:var(--t3);}
+.ht{width:100%;border-collapse:collapse;font-size:.77rem;}
+.ht th{background:var(--bg2);color:var(--t2);font-weight:800;text-align:left;padding:.45rem .72rem;border-bottom:2px solid var(--brd);font-size:.67rem;letter-spacing:.03em;text-transform:uppercase;}
+.ht td{padding:.5rem .72rem;border-bottom:1.5px solid var(--bg2);color:var(--t2);vertical-align:middle;}
+.ht tr:last-child td{border-bottom:none;}.ht tr:hover td{background:var(--bg);}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fi{animation:fu .4s ease forwards;}
+@media(max-width:640px){
+  .hero{flex-direction:column;gap:1rem;}.hero-r{width:110px;height:110px;}
+  .hero-r::before{width:76px;height:76px;border-radius:22px;}
+  .hero-r::after{inset:16px;}
+  .fgrid,.psel,.smets,.cgrid,.usum{grid-template-columns:1fr;}
+  .wrap,.hero{padding-left:1rem;padding-right:1rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="lbar" id="lb"></div>
+  <nav class="nav">
+    <a href="#" class="logo" aria-label="Automated Item Reviewer">
+      <img class="logo-img" src="/frontend/logo-program.png" alt="Logo Automated Item Reviewer">
+      <div>
+        <div class="ltx">Automated Item <span>Reviewer</span></div>
+        <div class="lsb">Sistem Evaluasi Soal SD · 2 Pendekatan AI</div>
+      </div>
+    </a>
+    <div class="pills">
+      <span class="pill b">SBERT</span>
+      <span class="pill">mT5</span>
+      <span class="pill t">Perbandingan</span>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hl">
+    <div class="hbg">📘 Evaluasi Soal Sekolah Dasar</div>
+    <h1>Evaluasi <span class="hi">Kualitas Soal</span><br>dengan <span class="ho">AI Otomatis</span></h1>
+    <p class="hd">Bantu guru menilai kesesuaian soal dan jawaban terhadap materi referensi, lengkap dengan analisis semantik, rekomendasi perbaikan, dan pembanding dua pendekatan model.</p>
+    <div class="chips">
+      <div class="chip"><span class="dot" style="background:var(--blue)"></span>SBERT + mT5</div>
+      <div class="chip"><span class="dot" style="background:var(--yellow)"></span>mT5 Langsung</div>
+      <div class="chip"><span class="dot" style="background:var(--teal)"></span>Hasil Lebih Jelas</div>
+    </div>
+  </div>
+  <div class="hero-r" aria-hidden="true">
+    <img src="/frontend/logo-program.png" alt="">
+  </div>
+</section>
+<div class="wrap">
+<div class="tabs">
+  <button class="tbtn on" id="tb0" onclick="sw(0)">&#9997;&#65039; Input Manual</button>
+  <button class="tbtn" id="tb1" onclick="sw(1)">&#128194; Upload File</button>
+  <button class="tbtn tc" id="tb2" onclick="sw(2)">&#9878;&#65039; Perbandingan</button>
+  <button class="tbtn" id="tb3" onclick="sw(3)">&#128220; Riwayat</button>
+  <button class="tbtn" id="tb4" onclick="sw(4)">&#128214; Panduan</button>
+</div>
+
+<!-- TAB 1: INPUT MANUAL -->
+<div id="t0" class="tp on">
+
+  <div class="card ba">
+    <div class="ch"><div class="ct">&#128221; Input Soal &amp; Jawaban</div></div>
+    <div class="cb">
+      <div class="fgrid">
+        <div class="fg" style="margin:0">
+          <label class="fl">Mata Pelajaran</label>
+          <select class="fc" id="mapel" onchange="upKelas('kelas','mapel')">
+            <option value="PKN">Pendidikan Pancasila (PKN)</option>
+            <option value="IPS">Ilmu Pengetahuan Sosial (IPS)</option>
+            <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0">
+          <label class="fl">Jenjang Kelas
+
+          </label>
+          <select class="fc" id="kelas" onchange="showKelasWarn('kelas','mapel')">
+            <option value="1">Kelas I</option><option value="2">Kelas II</option>
+            <option value="3">Kelas III</option><option value="4">Kelas IV</option>
+            <option value="5">Kelas V</option><option value="6">Kelas VI</option>
+          </select>
+          <div id="kelasWarn" style="display:none;font-size:.7rem;color:var(--orange);margin-top:.3rem;font-weight:700;"></div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Butir Soal - support format bernomor (Enter = auto nomor)
+          <div class="fl-r"><span class="tag ty2">Max 1000 kar</span><span class="cc" id="soalCount">0/1000</span></div>
+        </label>
+        <textarea class="fc" id="soal" maxlength="1000" rows="5"
+          placeholder="Satu soal:&#10;Apa yang dimaksud norma?&#10;&#10;Format bernomor (Enter otomatis):&#10;1. Apa contoh norma di lingkungan?&#10;2. Apa contoh norma di sekolah?"
+          oninput="updC('soal','soalCount',1000)" onkeydown="autoNum(event,'soal')"></textarea>
+      </div>
+      <div class="fg">
+        <label class="fl">Kunci Jawaban - sesuaikan nomor dengan soal
+          <div class="fl-r"><span class="tag ty2">Max 800 kar</span><span class="cc" id="jawCount">0/800</span></div>
+        </label>
+        <textarea class="fc" id="jawaban" maxlength="800" rows="4"
+          placeholder="Satu jawaban:&#10;Pedoman tingkah laku&#10;&#10;Jawaban bernomor:&#10;1. Menjaga kebersihan rumah&#10;2. Tidak mengganggu teman"
+          oninput="updC('jawaban','jawCount',800)" onkeydown="autoNum(event,'jawaban')"></textarea>
+      </div>
+      <div class="fg">
+        <label class="fl">Pilih Pendekatan Evaluasi </label>
+        <div class="psel">
+          <div class="pcard sel" id="pc1" onclick="selP('sbert_mt5')">
+            <div class="pchk">&#9989;</div>
+            <div class="ptitle">&#129504; Pendekatan 1: SBERT + mT5</div>
+            <div class="pdesc">SBERT cosine similarity -> mT5 rekomendasi jika &lt; 0.80. Metrik: Cosine + ROUGE-1.</div>
+          </div>
+          <div class="pcard" id="pc2" onclick="selP('mt5_langsung')">
+            <div class="pchk">&#9989;</div>
+            <div class="ptitle">&#10024; Pendekatan 2: mT5 Langsung</div>
+            <div class="pdesc">mT5 baca materi+soal+jawaban sekaligus. Evaluasi + rekomendasi dalam satu alur. Metrik: ROUGE-1.</div>
+          </div>
+        </div>
+      </div>
+      <div class="thrw">
+        <div>
+          <div style="font-size:.72rem;font-weight:800;color:var(--t2);margin-bottom:.28rem;">&#9878;&#65039; Threshold</div>
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap;">
+            <span class="tag tg2">&#9989; Relevan: &gt;= 0.80</span>
+            <span class="tag ty2">&#9888;&#65039; Direvisi: 0.70-0.79</span>
+            <span class="tag tr2">&#10060; Tidak Relevan: &lt; 0.70</span>
+          </div>
+        </div>
+        <div class="thrv">0.80</div>
+      </div>
+      <button class="btn" id="btnE" type="button">
+        <div class="sp" id="spE"></div><span id="txE">&#128269; Jalankan Evaluasi Soal</span>
+      </button>
+    </div>
+  </div>
+  <div id="res" style="display:none">
+    <div class="card pa fi">
+      <div class="ch"><div class="ct">&#128202; Hasil Evaluasi</div><span class="tag" id="pbadge" style="background:var(--bl);color:var(--bd);">SBERT + mT5</span></div>
+      <div class="cb">
+        <div class="ssec">
+          <div class="sr">
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <circle cx="45" cy="45" r="37" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <circle id="sc" cx="45" cy="45" r="37" fill="none" stroke="var(--blue)"
+                stroke-width="8" stroke-dasharray="232.48" stroke-dashoffset="232.48"
+                stroke-linecap="round" style="transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1),stroke .4s"/>
+            </svg>
+            <div class="srv" id="sd">—</div>
+          </div>
+          <div class="si">
+            <h3>Skor Evaluasi</h3>
+            <p id="sdesc" style="margin-bottom:.5rem;">Menunggu hasil...</p>
+            <div id="sbdg" class="sbg" style="display:none;margin-bottom:.4rem;"></div>
+          </div>
+        </div>
+        <div class="smets" id="smets" style="display:none">
+          <div class="sm"><div class="smi">&#10067;</div><div><div class="sml">Skor Pertanyaan</div><div class="smv" id="qs">—</div></div></div>
+          <div class="sm"><div class="smi">&#128172;</div><div><div class="sml">Skor Jawaban</div><div class="smv" id="as">—</div></div></div>
+          <div class="sm" id="rm" style="display:none"><div class="smi">&#128207;</div><div><div class="sml">ROUGE-1 F</div><div class="smv" id="rs">—</div></div></div>
+        </div>
+        <div class="sl" style="margin-top:1rem;"><span class="tag tb2">&#128218; Materi Relevan dari Buku</span>Kalimat/Potongan yang paling sesuai dari materi acuan</div>
+        <div class="cl" id="cl"><div style="font-size:.77rem;color:var(--t3)">Belum ada data...</div></div>
+        <div class="sl" style="margin-top:1rem;"><span class="tag ty2">&#127991;&#65039; Analisis</span>Kesesuaian Soal</div>
+        <div class="rb" id="ab">—</div>
+      </div>
+    </div>
+    <div class="card fi" id="rcrd" style="display:none;border-top:4px solid var(--purple);">
+      <div class="ch"><div class="ct">&#10024; Rekomendasi Perbaikan Soal</div><span class="tag tp2">mT5 Generatif</span></div>
+      <div class="cb">
+        <div class="sl"><span class="tag tp2">&#9997;&#65039; Soal Perbaikan yang Disarankan</span></div>
+        <div class="rc" id="rcbx">—</div>
+        <p style="margin-top:.6rem;font-size:.7rem;color:var(--t3);">&#9888;&#65039; Rekomendasi dihasilkan otomatis mT5, bersifat indikatif. Guru tetap memiliki kendali penuh.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: UPLOAD FILE -->
+<div id="t1" class="tp">
+  <div class="card ga">
+    <div class="ch"><div class="ct">&#128194; Upload File Soal &amp; Jawaban Guru</div><span class="tag tg2">Maks. 5 File</span></div>
+    <div class="cb">
+      <div class="fgrid">
+        <div class="fg" style="margin:0">
+          <label class="fl">Mata Pelajaran (default)</label>
+          <select class="fc" id="uMapel" onchange="upKelas('uKelas','uMapel')">
+            <option value="PKN">Pendidikan Pancasila (PKN)</option>
+            <option value="IPS">Ilmu Pengetahuan Sosial (IPS)</option>
+            <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0">
+          <label class="fl">Kelas (default)</label>
+          <select class="fc" id="uKelas">
+            <option value="1">Kelas I</option><option value="2">Kelas II</option>
+            <option value="3">Kelas III</option><option value="4">Kelas IV</option>
+            <option value="5">Kelas V</option><option value="6">Kelas VI</option>
+          </select>
+          <div style="font-size:.67rem;color:var(--t3);margin-top:.22rem;">PKN: kelas 1,4,6 | IPA/IPS: kelas 4,5,6</div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Pendekatan Evaluasi</label>
+        <div class="psel">
+          <div class="pcard sel" id="upc1" onclick="selUP('sbert_mt5')">
+            <div class="pchk">&#9989;</div><div class="ptitle">&#129504; SBERT + mT5</div>
+            <div class="pdesc">Cosine similarity + mT5 rekomendasi.</div>
+          </div>
+          <div class="pcard" id="upc2" onclick="selUP('mt5_langsung')">
+            <div class="pchk">&#9989;</div><div class="ptitle">&#10024; mT5 Langsung</div>
+            <div class="pdesc">mT5 evaluasi + rekomendasi sekaligus.</div>
+          </div>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Pilih File (maks 5) <span class="tag tg2">PDF · XLSX · CSV · TXT</span></label>
+        <div class="uzn" id="uz">
+          <input type="file" id="fi" accept=".pdf,.xlsx,.xls,.csv,.txt,.md" multiple onchange="onFiles(this.files)">
+          <div class="ui">&#128193;</div>
+          <div class="ut">Klik atau seret file ke sini</div>
+          <div class="uh">1-5 file · Excel/CSV: kolom soal/jawaban atau question/answer · TXT/PDF: Soal/Jawaban atau Question/Answer</div>
+        </div>
+        <div class="flist" id="fl2"></div>
+      </div>
+      <div style="background:var(--ol);border:2px solid #fed7aa;border-radius:10px;padding:.75rem;margin-bottom:.9rem;font-size:.77rem;color:var(--t2);">
+        &#9888;&#65039; <b>File pilihan ganda (A/B/C/D)</b> tidak bisa dievaluasi. Sistem butuh <b>jawaban TEKS lengkap</b>. Gunakan Excel/CSV dengan kolom <b>soal</b> dan <b>jawaban</b> atau <b>question</b> dan <b>answer</b>.
+      </div>
+      <button class="btn tl" id="btnU" type="button">
+        <div class="sp" id="spU"></div><span id="txU">&#128194; Evaluasi File</span>
+      </button>
+    </div>
+  </div>
+  <div id="ures" style="display:none;">
+    <div class="card fi ta">
+      <div class="ch">
+        <div class="ct">&#128202; Hasil Evaluasi File</div>
+        <button class="bsm" onclick="dlUploadCSV()" style="background:var(--gl);border-color:#86efac;color:#15803d;">&#11015;&#65039; Unduh CSV Lengkap</button>
+      </div>
+      <div class="cb">
+        <div class="usum" id="usum"></div>
+        <div id="swrn" style="display:none;background:var(--yl);border:1.5px solid var(--yellow);border-radius:9px;padding:.6rem .9rem;font-size:.77rem;margin-bottom:.9rem;"></div>
+        <div style="overflow:auto;">
+          <table class="ht">
+            <thead><tr><th>#</th><th>File</th><th>Soal</th><th>Jawaban Guru</th><th>Acuan BSE</th><th>Soal Perbaikan</th><th>Skor</th><th>Q</th><th>A</th><th>Status</th></tr></thead>
+            <tbody id="utb"><tr><td colspan="10" style="text-align:center;color:var(--t3);padding:1.5rem;">Belum ada hasil.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: PERBANDINGAN -->
+<div id="t2" class="tp">
+  <div class="card oa">
+    <div class="ch"><div class="ct">&#9878;&#65039; Perbandingan Dua Pendekatan</div></div>
+    <div class="cb">
+      <div style="background:var(--ol);border:2px solid #fed7aa;border-radius:11px;padding:.75rem;margin-bottom:.9rem;font-size:.8rem;color:var(--t2);">
+        &#128161; Masukkan soal yang sama &rarr; sistem jalankan <b>kedua pendekatan sekaligus</b> dan tampilkan perbandingan hasil side-by-side. Berguna untuk presentasi kepada penguji.
+      </div>
+      <div class="fgrid">
+        <div class="fg" style="margin:0">
+          <label class="fl">Mata Pelajaran</label>
+          <select class="fc" id="cMapel" onchange="upKelas('cKelas','cMapel')">
+            <option value="PKN">Pendidikan Pancasila (PKN)</option>
+            <option value="IPS">Ilmu Pengetahuan Sosial (IPS)</option>
+            <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+          </select>
+        </div>
+        <div class="fg" style="margin:0">
+          <label class="fl">Kelas</label>
+          <select class="fc" id="cKelas">
+            <option value="1">Kelas I</option><option value="2">Kelas II</option>
+            <option value="3">Kelas III</option><option value="4">Kelas IV</option>
+            <option value="5">Kelas V</option><option value="6">Kelas VI</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Butir Soal <span class="cc" id="cSC">0/1000</span></label>
+        <textarea class="fc" id="cSoal" maxlength="1000"
+          placeholder="✏️ Ketik soal yang ingin dibandingkan..."
+          onkeydown="autoNum(event,'cSoal')"
+          oninput="updC('cSoal','cSC',1000)"></textarea>
+      </div>
+      <div class="fg">
+        <label class="fl">Kunci Jawaban <span class="cc" id="cJC">0/800</span></label>
+        <textarea class="fc" id="cJawaban" maxlength="800" style="min-height:68px"
+          placeholder="💡 Ketik kunci jawaban..."
+          onkeydown="autoNum(event,'cJawaban')"
+          oninput="updC('cJawaban','cJC',800)"></textarea>
+      </div>
+      <button class="btn oc" id="btnC" type="button">
+        <div class="sp" id="spC"></div><span id="txC">&#9878;&#65039; Bandingkan Kedua Pendekatan</span>
+      </button>
+    </div>
+  </div>
+  <div id="cres" style="display:none;">
+    <div class="card fi" style="border-top:4px solid var(--orange);">
+      <div class="ch"><div class="ct">&#128202; Hasil Perbandingan</div></div>
+      <div class="cb">
+        <div class="cgrid">
+          <div class="ccol"><div class="cch p1">&#129504; Pendekatan 1 - SBERT + mT5</div><div class="ccb" id="cp1b"></div></div>
+          <div class="ccol"><div class="cch p2">&#10024; Pendekatan 2 - mT5 Langsung</div><div class="ccb" id="cp2b"></div></div>
+        </div>
+        <div class="cvrdt" id="cvrd"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 4: RIWAYAT -->
+<div id="t3" class="tp">
+  <div class="card ya">
+    <div class="ch">
+      <div class="ct">&#128220; Riwayat Evaluasi Manual</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="bsm" onclick="viewSelHist()" style="background:var(--bl);border-color:var(--blue);color:var(--bd);">&#128065;&#65039; View Hasil Terpilih</button>
+        <button class="bsm" onclick="downloadSelectedHistory('xlsx')" style="background:var(--gl);border-color:#86efac;color:#15803d;">&#11015;&#65039; Download Excel</button>
+        <button class="bsm" onclick="downloadSelectedHistory('csv')" style="background:var(--yl);border-color:var(--yellow);color:var(--yd);">&#11015;&#65039; Download CSV</button>
+        <button class="bsm" onclick="downloadSelectedHistory('pdf')" style="background:var(--pl);border-color:#d8b4fe;color:var(--purple);">&#11015;&#65039; Download PDF</button>
+        <button class="bsm" onclick="clrH()">&#128465;&#65039; Hapus Semua</button>
+      </div>
+    </div>
+    <div style="padding:.8rem 1.3rem .2rem;font-size:.74rem;color:var(--t3);">
+      Pilih dulu riwayat yang ingin dilihat atau diunduh. Kamu bisa pilih satu atau beberapa data.
+    </div>
+    <div style="overflow:auto;">
+      <table class="ht">
+        <thead><tr><th><input type="checkbox" id="hAll" onclick="toggleAllHist(this.checked)"></th><th>#</th><th>Soal</th><th>Skor</th><th>Status</th><th>Mapel</th><th>Pendekatan</th><th>Waktu</th></tr></thead>
+        <tbody id="hb"><tr><td colspan="8" style="text-align:center;color:var(--t3);padding:1.5rem;">&#128221; Belum ada riwayat.</td></tr></tbody>
+      </table>
+    </div>
+    <div style="padding:.6rem 1.3rem;font-size:.71rem;color:var(--t3);border-top:1.5px solid var(--bg2);">
+      &#8505;&#65039; Download data terpilih bisa dalam format Excel, CSV, atau PDF. Isi file mencakup skor, status, analisis, rekomendasi, dan top-3 chunk materi BSE.
+    </div>
+    <div id="histModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;padding:2rem;overflow:auto;">
+      <div style="max-width:960px;margin:0 auto;background:#fff;border-radius:18px;border:3px solid var(--blue);box-shadow:0 30px 60px rgba(15,23,42,.2);">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--bg2);">
+          <div style="font-family: Fredoka One",sans-serif;color:var(--bd);font-size:1.05rem;">&#128216; Detail Riwayat Terpilih</div>
+          <button class="bsm" onclick="closeHistModal()">Tutup</button>
+        </div>
+        <div id="histModalBody" style="padding:1rem 1.2rem;display:flex;flex-direction:column;gap:1rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 5: PANDUAN -->
+<div id="t4" class="tp">
+  <div class="card ba">
+    <div class="ch"><div class="ct">&#128214; Panduan Penggunaan</div></div>
+    <div class="cb" style="display:flex;flex-direction:column;gap:.9rem;font-size:.85rem;line-height:1.75;color:var(--t2);">
+      <div><b style="color:var(--bd)">&#9997;&#65039; Input Manual - Format Bernomor</b><br>
+      Ketik beberapa soal sekaligus dengan penomoran. Tekan Enter di akhir baris bernomor - nomor berikutnya muncul otomatis. Sistem evaluasi tiap soal secara terpisah dan tampilkan semua hasilnya.</div>
+      <div><b style="color:var(--green)">&#128194; Upload File</b><br>
+      Upload 1-5 file Excel/CSV/TXT/PDF. Kolom/label yang didukung: <b>soal-jawaban</b> atau <b>question-answer</b> (teks lengkap, bukan A/B/C/D). Hasil upload tetap bisa diunduh, dan riwayat manual bisa dipilih dulu sebelum di-download.</div>
+      <div><b style="color:var(--orange)">&#9878;&#65039; Perbandingan</b><br>
+      Jalankan kedua pendekatan pada soal yang sama. Tampilkan skor, ROUGE-1, dan rekomendasi masing-masing pendekatan side-by-side.</div>
+      <div><b style="color:var(--yd)">&#128220; Riwayat</b><br>
+      Semua evaluasi manual tersimpan otomatis (maks 50). Riwayat bisa dipilih dulu lalu dilihat detailnya atau di-download ke Excel, CSV, dan PDF.</div>
+      <div style="background:var(--yl);border-radius:10px;padding:.75rem;border:1.5px solid var(--yellow);">
+        <b>&#9878;&#65039; Threshold :</b><br>
+        &#9989; Cosine &gt;= 0.80 = Relevan | &#9888;&#65039; 0.70-0.79 = Direvisi | &#10060; &lt; 0.70 = Tidak Relevan<br>
+        Pendekatan 2: ROUGE-1 F &gt;= 0.35 = Relevan | 0.20-0.34 = Direvisi | &lt; 0.20 = Tidak Relevan
+      </div>
+      <div style="background:var(--bl);border-radius:10px;padding:.75rem;border:1.5px solid var(--blue);">
+        <b>&#128207; Batas Input:</b><br>
+        Soal: maks <b>1000 karakter</b> (sekitar 3-5 soal bernomor) | Jawaban: maks <b>800 karakter</b><br>
+        Upload: maks <b>5 file</b>, tiap file maks <b>500 soal</b>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:2rem 1rem;color:var(--t3);font-size:.73rem;position:relative;z-index:1;">
+  <div>&#127891; <b>Automated Item Reviewer</b> - SBERT+mT5 &amp; mT5 Langsung</div>
+  <div>Nafisya Sefa Nur Vinta · 535220003 · Universitas Tarumanagara · 2026</div>
+</footer>
+
+<script>
+const API='http://localhost:8000';
+const THR=0.80;
+let hist=[],selFiles=[],lastUpload=null,curP='sbert_mt5',curUP='sbert_mt5',histSelected=new Set();
+let KTRSEDIA={PKN:[1,3,4,6],IPA:[4,5,6],IPS:[4,5,6]};
+const KL={1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI'};
+
+function sw(i){
+  ['t0','t1','t2','t3','t4'].forEach(function(id,j){
+    document.getElementById(id).classList.toggle('on',j===i);
+    document.getElementById('tb'+j).classList.toggle('on',j===i);
+  });
+}
+
+function upKelas(kId,mId){
+  var m=document.getElementById(mId).value;
+  var el=document.getElementById(kId);
+  var prev=parseInt(el.value||'0',10);
+  var all=m==='PKN'?[1,2,3,4,5,6]:[4,5,6];
+  el.innerHTML=all.map(function(v){return '<option value="'+v+'">Kelas '+KL[v]+'</option>';}).join('');
+  if(all.includes(prev))el.value=String(prev);
+  var info=document.getElementById('kelasInfo');
+  if(info){var av=KTRSEDIA[m]||all;info.textContent=m+': '+av.map(function(v){return KL[v];}).join(',');}
+  showKelasWarn(kId,mId);
+}
+
+async function loadDataInfo(){
+  try{
+    var r=await fetch(API+'/api/data-info');
+    var d=await r.json();
+    if(r.ok&&d&&d.tersedia){KTRSEDIA=d.tersedia;}
+  }catch(e){}
+  upKelas('kelas','mapel');
+  upKelas('uKelas','uMapel');
+  upKelas('cKelas','cMapel');
+}
+
+function showKelasWarn(kId,mId){
+  var w=document.getElementById('kelasWarn');
+  if(!w)return;
+  w.style.display='none';
+  w.textContent='';
+}
+
+function autoNum(e,id){
+  if(e.key!=='Enter')return;
+  var ta=document.getElementById(id);
+  var val=ta.value,pos=ta.selectionStart;
+  var lines=val.substring(0,pos).split('\n');
+  var last=lines[lines.length-1].trim();
+  var m=last.match(/^(\d+)[.)\s]/);
+  if(m){
+    e.preventDefault();
+    var ins='\n'+(parseInt(m[1])+1)+'. ';
+    ta.value=val.substring(0,pos)+ins+val.substring(pos);
+    var np=pos+ins.length;
+    ta.setSelectionRange(np,np);
+    updC(id,id==='soal'?'soalCount':'jawCount',id==='soal'?1000:800);
+  }
+}
+
+function updC(iId,cId,max){
+  var el=document.getElementById(iId);
+  var cn=document.getElementById(cId);
+  if(!el||!cn)return;
+  var len=el.value.length;
+  cn.textContent=len+'/'+max;
+  cn.classList.toggle('warn',len>max*0.8);
+  cn.classList.toggle('danger',len>=max);
+}
+
+function selP(p){
+  curP=p;
+  document.getElementById('pc1').classList.toggle('sel',p==='sbert_mt5');
+  document.getElementById('pc2').classList.toggle('sel',p==='mt5_langsung');
+  document.getElementById('pc2').classList.toggle('p2',p==='mt5_langsung');
+  document.getElementById('btnE').className='btn'+(p==='mt5_langsung'?' p2':'');
+}
+
+function selUP(p){
+  curUP=p;
+  document.getElementById('upc1').classList.toggle('sel',p==='sbert_mt5');
+  document.getElementById('upc2').classList.toggle('sel',p==='mt5_langsung');
+  document.getElementById('upc2').classList.toggle('p2',p==='mt5_langsung');
+}
+
+function onFiles(f){
+  var incoming=Array.from(f);
+  var added=0, skipped=0;
+  incoming.forEach(function(file){
+    var exists=selFiles.some(function(old){
+      return old.name===file.name&&old.size===file.size&&old.lastModified===file.lastModified;
+    });
+    if(exists){skipped++;return;}
+    if(selFiles.length<5){selFiles.push(file);added++;}
+    else{skipped++;}
+  });
+  renderFL();
+  if(skipped&&selFiles.length>=5){
+    showUploadNotice('Maksimal 5 file. File tambahan tidak dimasukkan ke daftar unggahan.');
+  }else if(added){
+    hideUploadNotice();
+  }
+  var input=document.getElementById('fi');
+  if(input)input.value='';
+}
+
+function showUploadNotice(message){
+  var sw=document.getElementById('swrn');
+  if(!sw)return;
+  document.getElementById('ures').style.display='block';
+  document.getElementById('usum').innerHTML='';
+  document.getElementById('utb').innerHTML='<tr><td colspan="10" style="text-align:center;color:var(--t3);padding:1.5rem;">File sudah dipilih. Jalankan evaluasi untuk melihat hasil.</td></tr>';
+  sw.style.display='block';
+  sw.style.background='var(--yl)';
+  sw.style.borderColor='var(--yellow)';
+  sw.style.color='var(--yd)';
+  sw.innerHTML='<b>Peringatan Upload:</b><br>'+esc(message);
+}
+
+function hideUploadNotice(){
+  var sw=document.getElementById('swrn');
+  if(sw)sw.style.display='none';
+}
+
+function renderFL(){
+  var el=document.getElementById('fl2');
+  if(!selFiles.length){el.innerHTML='';return;}
+  el.innerHTML=selFiles.map(function(f,i){
+    return '<div class="fch"><span>📄 '+esc(f.name)+' <span style="color:var(--t3)">('+
+      (f.size/1024).toFixed(1)+' KB)</span></span>'+
+      '<span class="frm" onclick="rmF('+i+')">✕</span></div>';
+  }).join('');
+}
+
+function rmF(i){selFiles.splice(i,1);renderFL();}
+
+function esc(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function normS(s){
+  s=String(s||'').trim();
+  if(s==='Diterima')return 'Relevan';
+  if(s==='Ditolak'||s==='TidakRelevan')return 'Tidak Relevan';
+  return s||'Tidak Relevan';
+}
+function stC(s){return {Relevan:'var(--green)',Direvisi:'var(--yellow)','Tidak Relevan':'var(--red)'}[normS(s)]||'var(--blue)';}
+function stK(s){return {Relevan:'D',Direvisi:'R','Tidak Relevan':'X'}[normS(s)]||'X';}
+function ico(s){return {Relevan:'✅',Direvisi:'⚠️','Tidak Relevan':'❌'}[normS(s)]||'';}
+function statusScoreText(score,status){return (Number(score||0)*100).toFixed(1)+'% - '+normS(status);}
+
+function errMsg(detail){
+  if(!detail)return 'Terjadi kesalahan saat memproses data.';
+  if(typeof detail==='string')return detail;
+  if(Array.isArray(detail)){
+    return detail.map(function(it){
+      if(typeof it==='string')return it;
+      var msg=it.msg||it.message||'Input tidak sesuai.';
+      var loc=Array.isArray(it.loc)?it.loc.join(' > '):(it.loc||'');
+      return loc?loc+': '+msg:msg;
+    }).join(' ');
+  }
+  return detail.message||detail.msg||JSON.stringify(detail);
+}
+
+function showManualError(message){
+  document.getElementById('res').style.display='block';
+  document.getElementById('rcrd').style.display='none';
+  document.getElementById('sd').textContent='0%';
+  document.getElementById('sdesc').textContent='Input tidak sesuai';
+  document.getElementById('pbadge').textContent=curP==='mt5_langsung'?'mT5 Langsung':'SBERT + mT5';
+  document.getElementById('sbdg').style.display='inline-flex';
+  document.getElementById('sbdg').textContent='❌ Tidak Diproses';
+  document.getElementById('sbdg').className='sbg X';
+  document.getElementById('smets').style.display='none';
+  document.getElementById('cl').innerHTML='<div style="font-size:.77rem;color:var(--t3)">Data belum memenuhi syarat evaluasi.</div>';
+  document.getElementById('ab').textContent=message;
+}
+
+function repetitiveReason(label,text){
+  var cleaned=String(text||'').replace(/\s+/g,' ').trim().toLowerCase();
+  if(cleaned.length<180)return '';
+  var parts=cleaned.split(/[.!?]+/).map(function(p){
+    return p.replace(/^[\s.,!?:;"'()[\]{}]+|[\s.,!?:;"'()[\]{}]+$/g,'');
+  }).filter(function(p){return p.length>=20;});
+  if(parts.length>=3){
+    var counts={};
+    parts.forEach(function(p){counts[p]=(counts[p]||0)+1;});
+    var repeated=0;
+    Object.keys(counts).forEach(function(k){if(counts[k]>repeated)repeated=counts[k];});
+    if(repeated>=3&&repeated/parts.length>=0.6){
+      return 'Input '+label+' terlalu berulang. Masukkan teks yang sesuai ketentuan, tidak berupa pengulangan kalimat yang sama.';
+    }
+  }
+  var words=cleaned.split(/\s+/).filter(Boolean);
+  if(words.length>=40){
+    var seen={};
+    words.forEach(function(w){seen[w]=true;});
+    if(Object.keys(seen).length/words.length<0.22){
+      return 'Input '+label+' terlalu berulang. Masukkan teks yang sesuai ketentuan, tidak berupa pengulangan kata atau kalimat yang sama.';
+    }
+  }
+  return '';
+}
+
+function validateManualText(soal,jawaban,mode){
+  var show=mode==='alert'?function(m){alert(m);}:showManualError;
+  if(soal.length<5){show('Input soal terlalu pendek. Masukkan butir soal minimal 5 karakter dan memiliki konteks yang jelas.');return false;}
+  if(jawaban.length<2){show('Input jawaban terlalu pendek. Masukkan kunci jawaban minimal 2 karakter dan memiliki makna yang jelas.');return false;}
+  var spam=repetitiveReason('soal',soal)||repetitiveReason('jawaban',jawaban);
+  if(spam){show(spam);return false;}
+  return true;
+}
+
+function showUploadError(message){
+  lastUpload=null;
+  document.getElementById('ures').style.display='block';
+  document.getElementById('usum').innerHTML=
+    '<div class="sch"><div class="sn">0</div><div class="sk">Total Diproses</div></div>'+
+    '<div class="sch" style="border-color:#fca5a5"><div class="sn" style="color:var(--red)">0</div><div class="sk">Relevan</div></div>'+
+    '<div class="sch" style="border-color:var(--yellow)"><div class="sn" style="color:var(--yd)">0</div><div class="sk">Direvisi</div></div>'+
+    '<div class="sch" style="border-color:#fca5a5"><div class="sn" style="color:var(--red)">Tidak Diproses</div><div class="sk">Status</div></div>';
+  var sw=document.getElementById('swrn');
+  sw.style.display='block';
+  sw.style.background='var(--rl)';
+  sw.style.borderColor='#fca5a5';
+  sw.style.color='#7f1d1d';
+  sw.innerHTML='<b>File tidak dapat diproses.</b><br>'+esc(message).replace(/\n/g,'<br>');
+  document.getElementById('utb').innerHTML=
+    '<tr><td colspan="10" style="text-align:left;color:#7f1d1d;padding:1rem;line-height:1.6;background:var(--rl);">'+
+    '<b>Validasi Upload File:</b><br>'+esc(message).replace(/\n/g,'<br>')+
+    '<br><br>Gunakan file Excel/CSV/TXT/PDF yang berisi pasangan soal dan jawaban teks lengkap.</td></tr>';
+}
+
+function setLoad(bId,sId,tId,on,lbl){
+  var b=document.getElementById(bId);if(b)b.disabled=on;
+  var s=document.getElementById(sId);if(s)s.style.display=on?'block':'none';
+  var t=document.getElementById(tId);if(t&&lbl)t.textContent=lbl;
+  document.getElementById('lb').classList.toggle('on',on);
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  loadDataInfo();
+  document.getElementById('btnE').addEventListener('click',runEval);
+  document.getElementById('btnU').addEventListener('click',runUpload);
+  document.getElementById('btnC').addEventListener('click',runCompare);
+  var uz=document.getElementById('uz');
+  uz.addEventListener('dragover',function(e){e.preventDefault();uz.classList.add('dv');});
+  uz.addEventListener('dragleave',function(){uz.classList.remove('dv');});
+  uz.addEventListener('drop',function(e){e.preventDefault();uz.classList.remove('dv');onFiles(e.dataTransfer.files);});
+});
+
+// EVALUASI MANUAL
+async function runEval(){
+  var soal=document.getElementById('soal').value.trim();
+  var jawaban=document.getElementById('jawaban').value.trim();
+  var mapel=document.getElementById('mapel').value;
+  var kelas=parseInt(document.getElementById('kelas').value,10);
+  if(!soal||!jawaban){alert('Isi soal dan jawaban!');return;}
+  if(!validateManualText(soal,jawaban,'inline'))return;
+  setLoad('btnE','spE','txE',true,curP==='mt5_langsung'?'mT5 mengevaluasi...':'SBERT+mT5 memproses...');
+  document.getElementById('res').style.display='block';
+  document.getElementById('rcrd').style.display='none';
+  try{
+    var r=await fetch(API+'/api/evaluate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mapel:mapel,kelas:kelas,soal:soal,jawaban:jawaban,pendekatan:curP})
+    });
+    var d=await r.json();
+    if(!r.ok)throw new Error(errMsg(d.detail||d));
+    showResult(d,soal,jawaban,mapel);
+  }catch(e){
+    showManualError(e.message);
+  }finally{
+    setLoad('btnE','spE','txE',false,curP==='mt5_langsung'?'✨ Jalankan (mT5 Langsung)':'🔍 Jalankan Evaluasi Soal');
+  }
+}
+
+function showResult(d,soal,jawaban,mapel){
+  if(d.multi_result&&d.items){showMulti(d,soal,jawaban,mapel);return;}
+  var score=Number(d.cosine_similarity||0);
+  var status=normS(d.status||(score>=THR?'Relevan':score>=0.70?'Direvisi':'Tidak Relevan'));
+  var pend=d.pendekatan||'SBERT+mT5';
+  var pb=document.getElementById('pbadge');
+  pb.textContent=pend;
+  pb.style.background=pend.indexOf('mT5 Langsung')>=0?'var(--pl)':'var(--bl)';
+  pb.style.color=pend.indexOf('mT5 Langsung')>=0?'var(--purple)':'var(--bd)';
+  var circ=232.48;
+  var c=document.getElementById('sc');
+  c.style.strokeDashoffset=circ*(1-Math.min(1,score));
+  c.style.stroke=stC(status);
+  document.getElementById('sd').textContent=Math.round(score*100)+'%';
+  document.getElementById('sdesc').textContent='Nilai: '+score.toFixed(4)+' | '+pend;
+  var b=document.getElementById('sbdg');
+  b.textContent=ico(status)+' '+status;
+  b.className='sbg '+stK(status);
+  b.style.display='inline-flex';
+  document.getElementById('smets').style.display='grid';
+  document.getElementById('qs').textContent=(Number(d.question_similarity||0)*100).toFixed(1)+'%';
+  document.getElementById('as').textContent=(Number(d.answer_similarity||0)*100).toFixed(1)+'%';
+  var rg=d.rouge1||{};
+  if(rg.f!==undefined){
+    document.getElementById('rm').style.display='flex';
+    document.getElementById('rs').textContent=(rg.f*100).toFixed(1)+'%';
+  }
+  var ch=d.top_chunks||[];
+  if(ch.length){
+    document.getElementById('cl').innerHTML=ch.map(function(c,i){
+      return '<div class="ci"><div class="cih"><span class="cin">📄 #'+(i+1)+'</span>'+
+        '<span class="cis">sim='+Number(c.score).toFixed(4)+'</span></div>'+
+        '<div class="cit">'+esc(c.text||'')+'</div>'+
+        (c.answer?'<div style="margin-top:.22rem;font-size:.68rem;color:var(--teal)">💡 Acuan: '+esc(c.answer)+'</div>':'')+
+        '</div>';
+    }).join('');
+  }else{
+    document.getElementById('cl').innerHTML='<div style="font-size:.77rem;color:var(--t3)">Tidak ada chunk.</div>';
+  }
+  document.getElementById('ab').textContent=d.analysis||'—';
+  if(d.needs_recommendation&&d.recommendation){
+    document.getElementById('rcrd').style.display='block';
+    document.getElementById('rcbx').textContent=d.recommendation;
+  }else{
+    document.getElementById('rcrd').style.display='none';
+  }
+  addH({soal:soal,jawaban:jawaban,score:score,status:status,mapel:mapel,pend:pend,
+    chunks:d.top_chunks||[],analysis:d.analysis||'',recommendation:d.recommendation||'',
+    rouge1:d.rouge1||{},referenceQuestion:d.reference_question||'',relevantMaterial:d.relevant_material||'',time:new Date().toLocaleTimeString('id-ID')});
+}
+
+function showMulti(d,soal,jawaban,mapel){
+  var items=d.items||[];
+  var valid=items.filter(function(i){return i.cosine_similarity!==undefined;});
+  var avg=valid.length?valid.reduce(function(s,i){return s+Number(i.cosine_similarity||0);},0)/valid.length:0;
+  var avgSt=avg>=THR?'Relevan':avg>=0.70?'Direvisi':'Tidak Relevan';
+  var circ=232.48;
+  document.getElementById('sc').style.strokeDashoffset=circ*(1-Math.min(1,avg));
+  document.getElementById('sc').style.stroke=stC(avgSt);
+  document.getElementById('sd').textContent=Math.round(avg*100)+'%';
+  document.getElementById('sdesc').textContent=d.total+' soal | Rata-rata: '+(avg*100).toFixed(1)+'% | '+d.pendekatan;
+  document.getElementById('pbadge').textContent=d.pendekatan||'';
+  var b=document.getElementById('sbdg');
+  b.textContent=ico(avgSt)+' '+avgSt+' ('+d.total+' soal)';
+  b.className='sbg '+stK(avgSt);b.style.display='inline-flex';
+  document.getElementById('smets').style.display='none';
+  var clrMap={Relevan:'var(--blue)',Direvisi:'var(--orange)','Tidak Relevan':'var(--red)',Error:'var(--red)'};
+  document.getElementById('cl').innerHTML=items.map(function(it){
+    var sc=Number(it.cosine_similarity||0);
+    var st=normS(it.status||'Error');
+    var clr=clrMap[st]||'var(--red)';
+    var html='<div class="ci" style="border-left-color:'+clr+'">';
+    html+='<div class="cih"><span class="cin">📝 Soal #'+it.nomor+'</span>';
+    html+='<span class="cis" style="color:'+clr+'">'+(sc*100).toFixed(1)+'% — '+ico(st)+' '+st+'</span></div>';
+    html+='<div class="cit" style="font-weight:700">'+esc(it.soal_input||'')+'</div>';
+    html+='<div class="cit" style="color:var(--t3)">Jawaban: '+esc(it.jawaban_input||'')+'</div>';
+    if(it.reference_answer)html+='<div style="font-size:.68rem;color:var(--teal);margin-top:.2rem">💡 Jawaban acuan: '+esc(it.reference_answer)+'</div>';
+    if(it.reference_question)html+='<div style="font-size:.68rem;color:var(--bd);margin-top:.16rem">📝 Contoh soal acuan: '+esc(it.reference_question)+'</div>';
+    var topCh=(it.top_chunks||[]).slice(0,1);
+    if(topCh.length)html+='<div style="font-size:.69rem;color:var(--t2);margin-top:.28rem;line-height:1.6"><b>📚 Materi relevan dari buku:</b> '+esc((topCh[0].text||'').slice(0,420))+'</div>';
+    if(it.recommendation)html+='<div style="font-size:.72rem;color:var(--purple);margin-top:.28rem;line-height:1.6;white-space:pre-wrap"><b>✨ Saran revisi:</b>\n'+esc(it.recommendation.slice(0,320))+'</div>';
+    html+='</div>';
+    return html;
+  }).join('');
+  var dr=items.filter(function(i){return normS(i.status)==='Relevan';}).length;
+  var rv=items.filter(function(i){return normS(i.status)==='Direvisi';}).length;
+  var dk=items.filter(function(i){return normS(i.status)==='Tidak Relevan';}).length;
+  document.getElementById('ab').textContent=d.total+' soal dievaluasi.\n✅ Relevan: '+dr+'  ⚠️ Direvisi: '+rv+'  ❌ Tidak Relevan: '+dk;
+  document.getElementById('rcrd').style.display='none';
+  items.forEach(function(it){
+    if(it.cosine_similarity!==undefined){
+      addH({soal:it.soal_input,jawaban:it.jawaban_input,score:Number(it.cosine_similarity||0),
+        status:normS(it.status),mapel:mapel,pend:d.pendekatan,chunks:it.top_chunks||[],
+        analysis:it.analysis||'',recommendation:it.recommendation||'',
+        rouge1:it.rouge1||{},time:new Date().toLocaleTimeString('id-ID')});
+    }
+  });
+}
+
+// UPLOAD
+async function runUpload(){
+  if(!selFiles.length){alert('Pilih minimal 1 file!');return;}
+  var mapel=document.getElementById('uMapel').value;
+  var kelas=document.getElementById('uKelas').value;
+  setLoad('btnU','spU','txU',true,'Mengevaluasi file...');
+  document.getElementById('ures').style.display='none';
+  var fd=new FormData();
+  selFiles.forEach(function(f){fd.append('files',f,f.name);});
+  fd.append('mapel',mapel);fd.append('kelas',kelas);fd.append('pendekatan',curUP);
+  try{
+    var r=await fetch(API+'/api/evaluate-files',{method:'POST',body:fd});
+    var d=await r.json();
+    if(!r.ok)throw new Error(errMsg(d.detail||d));
+    lastUpload=d;showUpload(d);
+  }catch(e){showUploadError(e.message);}
+  finally{setLoad('btnU','spU','txU',false,'Evaluasi File');}
+}
+
+function showUpload(d){
+  document.getElementById('ures').style.display='block';
+  var s=d.summary||{};
+  document.getElementById('usum').innerHTML=
+    '<div class="sch"><div class="sn">'+(s.total_item||0)+'</div><div class="sk">Total</div></div>'+
+    '<div class="sch" style="border-color:#86efac"><div class="sn" style="color:var(--green)">'+(s.relevan||s.Relevan||0)+'</div><div class="sk">Relevan</div></div>'+
+    '<div class="sch" style="border-color:var(--yellow)"><div class="sn" style="color:var(--yd)">'+(s.direvisi||0)+'</div><div class="sk">Direvisi</div></div>'+
+    '<div class="sch" style="border-color:#fca5a5"><div class="sn" style="color:var(--red)">'+(s.tidak_relevan||s.TidakRelevan||0)+'</div><div class="sk">Tidak Relevan</div></div>';
+  var skip=d.skipped_files||[];
+  var sw=document.getElementById('swrn');
+  sw.style.background='var(--yl)';
+  sw.style.borderColor='var(--yellow)';
+  sw.style.color='var(--t2)';
+  if(skip.length){
+    sw.style.display='block';
+    sw.innerHTML='Peringatan: '+skip.length+' file: '+skip.map(function(f){return '<b>'+esc(f.file)+'</b> ('+esc(f.reason)+')';}).join(', ');
+  }else{sw.style.display='none';}
+  var rows=d.items||[];
+  var clrMap={Relevan:'#15803d',Direvisi:'#92400e','Tidak Relevan':'#b91c1c'};
+  if(rows.length){
+    document.getElementById('utb').innerHTML=rows.map(function(r){
+      var st=normS(r.status);
+      var showFix=st==='Direvisi'||st==='Tidak Relevan';
+      var fix='';
+      if(showFix){
+        fix=esc(r.soal_perbaikan||r.pertanyaan_acuan||'');
+        if(r.kunci_perbaikan){
+          fix+='<br><span style="color:var(--teal);font-size:.68rem"><b>Kunci:</b> '+esc(r.kunci_perbaikan)+'</span>';
+        }
+      }
+      return '<tr><td>'+r.nomor+'</td>'+
+        '<td style="font-size:.67rem;color:var(--t3);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(r.source_file||'-')+'</td>'+
+        '<td style="max-width:155px;white-space:normal;font-size:.74rem">'+esc((r.soal||'').slice(0,70))+'</td>'+
+        '<td style="font-size:.72rem">'+esc((r.jawaban_guru||'').slice(0,40))+'</td>'+
+        '<td style="font-size:.69rem;color:var(--t3)">'+esc((r.jawaban_acuan||'').slice(0,40))+'</td>'+
+        '<td style="max-width:220px;white-space:normal;font-size:.7rem;line-height:1.45;color:'+(showFix?'var(--purple)':'var(--t3)')+'">'+(showFix&&fix?fix:'-')+'</td>'+
+        '<td style="font-weight:700;color:var(--blue);font-family:\'Fredoka One\',sans-serif">'+(Number(r.skor_akhir||0)*100).toFixed(1)+'%</td>'+
+        '<td style="font-size:.7rem">'+(Number(r.skor_pertanyaan||0)*100).toFixed(1)+'%</td>'+
+        '<td style="font-size:.7rem">'+(Number(r.skor_jawaban||0)*100).toFixed(1)+'%</td>'+
+        '<td><span style="font-weight:800;color:'+(clrMap[st]||'#666')+'">'+ico(st)+' '+st+'</span></td></tr>';
+    }).join('');
+  }else{
+    document.getElementById('utb').innerHTML='<tr><td colspan="10" style="text-align:center;color:var(--t3);padding:1.5rem;">Tidak ada data.</td></tr>';
+  }
+}
+
+function dlUploadCSV(){
+  if(!lastUpload||!lastUpload.items){alert('Belum ada data.');return;}
+  var hdr=['No','File','Mapel','Kelas','Soal','Jawaban Guru','Jawaban Acuan BSE','Pertanyaan Acuan','Soal Perbaikan','Kunci Perbaikan','Materi Relevan dari Buku',
+    'Skor Akhir','Skor Pertanyaan','Skor Jawaban','ROUGE1_F','Status','Analisis','Rekomendasi mT5',
+    'Chunk1_Teks','Chunk1_Skor','Chunk1_Referensi',
+    'Chunk2_Teks','Chunk2_Skor','Chunk2_Referensi',
+    'Chunk3_Teks','Chunk3_Skor','Chunk3_Referensi'];
+  var rows=lastUpload.items.map(function(r){
+    var c=r.top_chunks||[];var c1=c[0]||{},c2=c[1]||{},c3=c[2]||{};
+    return [r.nomor,r.source_file||'',r.mapel||'',r.kelas||'',
+      r.soal||'',r.jawaban_guru||'',r.jawaban_acuan||'',r.pertanyaan_acuan||'',r.soal_perbaikan||'',r.kunci_perbaikan||'',r.materi_relevan||'',
+      (r.skor_akhir||0).toFixed(4),(r.skor_pertanyaan||0).toFixed(4),(r.skor_jawaban||0).toFixed(4),
+      (r.rouge1_f||0).toFixed(4),r.status||'',r.analisis||'',r.rekomendasi||'',
+      c1.text||'',(c1.score||0).toFixed(4),c1.reference||c1.answer||'',
+      c2.text||'',(c2.score||0).toFixed(4),c2.reference||c2.answer||'',
+      c3.text||'',(c3.score||0).toFixed(4),c3.reference||c3.answer||''
+    ].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(',');
+  });
+  dlCSV([hdr.join(',')].concat(rows).join('\n'),'hasil_upload_evaluasi.csv');
+}
+
+// PERBANDINGAN
+async function runCompare(){
+  var soal=document.getElementById('cSoal').value.trim();
+  var jawaban=document.getElementById('cJawaban').value.trim();
+  var mapel=document.getElementById('cMapel').value;
+  var kelas=parseInt(document.getElementById('cKelas').value,10);
+  if(!soal||!jawaban){alert('Isi soal dan jawaban!');return;}
+  if(!validateManualText(soal,jawaban,'alert'))return;
+  setLoad('btnC','spC','txC',true,'Menjalankan kedua pendekatan...');
+  document.getElementById('cres').style.display='none';
+  try{
+    var r=await fetch(API+'/api/evaluate-both',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mapel:mapel,kelas:kelas,soal:soal,jawaban:jawaban})
+    });
+    var d=await r.json();
+    if(!r.ok)throw new Error(errMsg(d.detail||d));
+    showCompare(d);
+  }catch(e){alert('Error: '+e.message);}
+  finally{setLoad('btnC','spC','txC',false,'Bandingkan Kedua Pendekatan');}
+}
+
+function renderCol(res){
+  var score=Number(res.cosine_similarity||0);
+  var status=normS(res.status||'Tidak Relevan');
+  var rg=res.rouge1||{};
+  var ansRg=res.rouge1_answer||{};
+  var det=res.answer_match_details||{};
+  var th=res.thresholds||{};
+  var clrM={Relevan:'#15803d',Direvisi:'#92400e','Tidak Relevan':'#b91c1c'};
+  var h='<div class="cmet"><span class="cml">Skor Akhir</span><span class="cmv" style="color:var(--blue)">'+(score*100).toFixed(1)+'%</span></div>'+
+    '<div class="cmet"><span class="cml">Status</span><span class="cmv" style="color:'+(clrM[status]||'#666')+'">'+ico(status)+' '+status+'</span></div>'+
+    '<div class="cmet"><span class="cml">Ringkasan</span><span class="cmv">'+statusScoreText(score,status)+'</span></div>'+
+    '<div class="cmet"><span class="cml">Skor Pertanyaan</span><span class="cmv">'+(Number(res.question_similarity||0)*100).toFixed(1)+'%</span></div>'+
+    '<div class="cmet"><span class="cml">Skor Jawaban</span><span class="cmv">'+(Number(res.answer_similarity||0)*100).toFixed(1)+'%</span></div>';
+  if(rg.f!==undefined){
+    h+='<div class="cmet"><span class="cml">ROUGE-1 F</span><span class="cmv">'+(rg.f*100).toFixed(1)+'%</span></div>'+
+      '<div class="cmet"><span class="cml">ROUGE-1 Recall</span><span class="cmv">'+(rg.recall*100).toFixed(1)+'%</span></div>'+
+      '<div class="cmet"><span class="cml">ROUGE-1 Precision</span><span class="cmv">'+(rg.precision*100).toFixed(1)+'%</span></div>';
+  }
+  if(ansRg.f!==undefined){
+    h+='<div class="cmet"><span class="cml">ROUGE Jawaban-Acuan</span><span class="cmv">'+(Number(ansRg.f||0)*100).toFixed(1)+'%</span></div>';
+  }
+  h+='<div style="margin-top:.75rem;font-size:.73rem;line-height:1.65;color:var(--t2);background:var(--bg);border:1px solid var(--bg2);border-radius:10px;padding:.6rem">'+
+    '<b>Detail Perhitungan:</b><br>'+
+    'Pendekatan: '+esc(res.pendekatan||'-')+'<br>'+
+    (det.exact!==undefined?'Exact match jawaban: '+(Number(det.exact||0)*100).toFixed(1)+'%<br>':'')+
+    (det.overlap!==undefined?'Overlap kata: '+(Number(det.overlap||0)*100).toFixed(1)+'%<br>':'')+
+    (det.sem_ref!==undefined?'Semantik jawaban-acuan: '+(Number(det.sem_ref||0)*100).toFixed(1)+'%<br>':'')+
+    (det.rouge1_f!==undefined?'ROUGE mT5: '+(Number(det.rouge1_f||0)*100).toFixed(1)+'%<br>':'')+
+    (th.accepted!==undefined?'Threshold relevan: '+(Number(th.accepted||0)*100).toFixed(0)+'%, revisi: '+(Number(th.revised||0)*100).toFixed(0)+'%':'')+
+    (th.rouge_accept!==undefined?'Threshold ROUGE relevan: '+(Number(th.rouge_accept||0)*100).toFixed(0)+'%, revisi: '+(Number(th.rouge_revise||0)*100).toFixed(0)+'%':'')+
+    '</div>';
+  if(res.reference_answer){
+    h+='<div style="margin-top:.75rem;font-size:.73rem;line-height:1.6;color:var(--t2);background:#fff;border:1px solid var(--bg2);border-radius:10px;padding:.6rem"><b>Jawaban Acuan BSE:</b><br>'+esc(res.reference_answer)+'</div>';
+  }
+  if(res.analysis){
+    h+='<div style="margin-top:.75rem;font-size:.73rem;line-height:1.6;color:var(--t2);background:#fff;border:1px solid var(--bg2);border-radius:10px;padding:.6rem"><b>Analisis Sistem:</b><br>'+esc(res.analysis)+'</div>';
+  }
+  var ch=(res.top_chunks||[]).slice(0,3);
+  if(ch.length){
+    h+='<div style="margin-top:.75rem;font-size:.72rem;color:var(--t2);"><b>Materi relevan dari buku:</b></div>'+
+      ch.map(function(c,i){
+        return '<div style="margin-top:.45rem;background:#fff;border:1px solid var(--bg2);border-radius:10px;padding:.55rem;font-size:.71rem;line-height:1.55">'+
+          '<div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><b>Chunk '+(i+1)+'</b><span style="color:var(--bd)">'+(Number(c.score||0)*100).toFixed(1)+'%</span></div>'+
+          '<div style="margin-top:.28rem">'+esc((c.text||'').slice(0,700))+'</div>'+
+          (c.answer?'<div style="margin-top:.28rem;color:var(--teal)"><b>Jawaban Acuan:</b> '+esc(c.answer)+'</div>':'')+
+          (c.reference?'<div style="margin-top:.2rem;color:var(--t3)"><b>Referensi:</b> '+esc(c.reference)+'</div>':'')+
+        '</div>';
+      }).join('');
+  }
+  if(res.recommendation){
+    h+='<div style="margin-top:.75rem;font-size:.72rem;line-height:1.6;color:var(--t2);background:var(--bg);border-radius:8px;padding:.55rem;white-space:pre-wrap"><b>Rekomendasi/Saran:</b><br>'+esc(res.recommendation.slice(0,520))+'</div>';
+  }
+  return h;
+}
+
+function showCompare(d){
+  document.getElementById('cres').style.display='block';
+  document.getElementById('cp1b').innerHTML=renderCol(d.sbert_mt5||{});
+  document.getElementById('cp2b').innerHTML=renderCol(d.mt5_langsung||{});
+  var p=d.perbandingan||{};
+  var s1=normS(p.status_sbert_mt5||'');
+  var s2=normS(p.status_mt5_langsung||'');
+  document.getElementById('cvrd').innerHTML='<b>📋 Kesimpulan:</b> '+esc(p.kesimpulan||'')+
+    ' Selisih skor: <b>'+((p.selisih_skor||0)*100).toFixed(2)+'%</b>.'+
+    ' Pendekatan 1 pakai cosine similarity; Pendekatan 2 pakai ROUGE-1.'+
+    '<br><br><b>Ringkas:</b> Pendekatan 1 = '+statusScoreText(p.skor_sbert_mt5||0,s1)+' | Pendekatan 2 = '+statusScoreText(p.skor_mt5_langsung||0,s2);
+}
+
+// RIWAYAT
+function addH(e){
+  e.id=e.id||('h'+Date.now()+Math.random().toString(16).slice(2));
+  hist.unshift(e);hist=hist.slice(0,50);
+  histSelected.delete(undefined);
+  renderH();
+}
+
+function getSelHist(){return hist.filter(function(h){return histSelected.has(h.id);});}
+
+function toggleHist(id,checked){if(checked)histSelected.add(id);else histSelected.delete(id);renderH();}
+function toggleAllHist(checked){histSelected.clear();if(checked){hist.forEach(function(h){histSelected.add(h.id);});}renderH();}
+
+function renderH(){
+  var tb=document.getElementById('hb');
+  var all=document.getElementById('hAll');
+  if(all)all.checked=!!hist.length&&hist.every(function(h){return histSelected.has(h.id);});
+  if(!hist.length){
+    tb.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--t3);padding:1.5rem;">📝 Belum ada riwayat.</td></tr>';
+    return;
+  }
+  var clrM={Relevan:'#15803d',Direvisi:'#92400e','Tidak Relevan':'#b91c1c'};
+  tb.innerHTML=hist.map(function(h,i){
+    var st=normS(h.status);
+    return '<tr>'+
+      '<td><input type="checkbox" '+(histSelected.has(h.id)?'checked':'')+' onchange="toggleHist(\''+h.id+'\',this.checked)"></td>'+
+      '<td style="color:var(--t3)">'+(i+1)+'</td>'+
+      '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+esc(h.soal||'')+'</td>'+
+      '<td style="font-weight:700;color:var(--blue);font-family:"Fredoka One",sans-serif">'+(Number(h.score||0)*100).toFixed(1)+'%</td>'+
+      '<td><span style="font-weight:800;color:'+(clrM[st]||'#666')+'">'+ico(st)+' '+st+'</span></td>'+
+      '<td style="color:var(--t3)">'+(h.mapel||'')+'</td>'+
+      '<td style="font-size:.7rem;color:var(--t3)">'+esc(h.pend||'')+'</td>'+
+      '<td style="font-size:.7rem;color:var(--t3)">'+(h.time||'')+'</td>'+
+      '</tr>';
+  }).join('');
+}
+
+function clrH(){hist=[];histSelected.clear();renderH();}
+
+function viewSelHist(){
+  var sel=getSelHist();
+  if(!sel.length){alert('Pilih dulu riwayat yang ingin dilihat.');return;}
+  var body=document.getElementById('histModalBody');
+  body.innerHTML=sel.map(function(h,i){
+    var st=normS(h.status);
+    var rg=h.rouge1||{};
+    var ch=(h.chunks||[]).slice(0,3);
+    return '<div style="border:2px solid var(--bg2);border-radius:14px;padding:1rem;background:var(--bg)">'+
+      '<div style="display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.6rem">'+
+        '<div style="font-family:"Fredoka One",sans-serif;color:var(--bd)">Hasil #'+(i+1)+'</div>'+
+        '<div style="font-weight:800;color:'+({Relevan:'#15803d',Direvisi:'#92400e','Tidak Relevan':'#b91c1c'}[st]||'#666')+'">'+statusScoreText(h.score,st)+'</div>'+
+      '</div>'+
+      '<div style="font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Mapel:</b> '+esc(h.mapel||'-')+' | <b>Pendekatan:</b> '+esc(h.pend||'-')+' | <b>Waktu:</b> '+esc(h.time||'-')+'</div>'+
+      '<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Soal:</b><br>'+esc(h.soal||'-')+'</div>'+
+      '<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Jawaban:</b><br>'+esc(h.jawaban||'-')+'</div>'+
+      (h.referenceQuestion?'<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--bd)"><b>Pertanyaan acuan:</b><br>'+esc(h.referenceQuestion)+'</div>':'')+
+      (h.relevantMaterial?'<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Materi relevan dari buku:</b><br>'+esc(h.relevantMaterial)+'</div>':'')+
+      '<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Analisis:</b><br>'+esc(h.analysis||'-')+'</div>'+
+      (h.recommendation?'<div style="margin-top:.55rem;font-size:.78rem;line-height:1.7;color:var(--t2)"><b>Rekomendasi:</b><br>'+esc(h.recommendation)+'</div>':'')+
+      (rg&&rg.f!==undefined?'<div style="margin-top:.55rem;font-size:.78rem;color:var(--t2)"><b>ROUGE-1:</b> F '+(Number(rg.f||0)*100).toFixed(1)+'% | Recall '+(Number(rg.recall||0)*100).toFixed(1)+'% | Precision '+(Number(rg.precision||0)*100).toFixed(1)+'%</div>':'')+
+      (ch.length?'<div style="margin-top:.65rem;display:flex;flex-direction:column;gap:.45rem">'+ch.map(function(c,idx){return '<div style="background:#fff;border-radius:10px;border:1px solid var(--bg2);padding:.6rem;font-size:.73rem;line-height:1.6"><b>Materi '+(idx+1)+'</b> · '+(Number(c.score||0)*100).toFixed(1)+'%<br>'+esc((c.text||'').slice(0,700))+(c.answer?'<br><span style="color:var(--teal)"><b>Jawaban Acuan:</b> '+esc(c.answer)+'</span>':'')+(c.reference?'<br><span style="color:var(--t3)"><b>Referensi:</b> '+esc(c.reference)+'</span>':'')+'</div>';}).join('')+'</div>':'')+
+    '</div>';
+  }).join('');
+  document.getElementById('histModal').style.display='block';
+}
+
+function closeHistModal(){document.getElementById('histModal').style.display='none';}
+
+async function downloadSelectedHistory(fmt){
+  var sel=getSelHist();
+  if(!sel.length){alert('Pilih dulu riwayat yang ingin diunduh.');return;}
+  try{
+    var r=await fetch(API+'/api/export-history',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:sel,format:fmt})
+    });
+    if(!r.ok){
+      var d=await r.json().catch(function(){return {};});
+      throw new Error(d.detail||'Gagal mengunduh file.');
+    }
+    var blob=await r.blob();
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='riwayat_terpilih.'+fmt;
+    a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  }catch(e){alert('Error: '+e.message);}
+}
+
+function dlRiwayatCSV(){downloadSelectedHistory('csv');}
+
+function dlCSV(csv,fname){
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fname;a.click();
+}
+
+</script>
+</body>
+</html>
+
